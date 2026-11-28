@@ -20,8 +20,8 @@ export const moduliGallery: ModuliGalleryCard[] = [
   {
     id: 'moduli-01',
     index: '01',
-    title: 'TÍTULO DEL POEMA',
-    author: 'NOMBRE DEL AUTOR',
+    title: 'She’s all',
+    author: 'Eleonora Svanberg',
     year: '2026',
     technique: 'Técnica utilizada',
     description: 'Descripción del poema.',
