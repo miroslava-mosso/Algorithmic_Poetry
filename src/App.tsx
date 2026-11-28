@@ -7,6 +7,7 @@ import { useLang } from '@/i18n';
 import { PoemCard } from '@/components/PoemCard';
 import { HandcraftedCard } from '@/components/HandcraftedCard';
 import { handcraftedGallery } from '@/handcraftedGallery';
+import { getModuliGallery } from '@/moduliGallery';
 import { MathAreaCard } from '@/components/MathAreaCard';
 import { HodgeAlgorithm } from '@/components/HodgeAlgorithm';
 import { LanguageToggle } from '@/components/LanguageToggle';
@@ -543,54 +544,9 @@ function App() {
           </div>
         </div>
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 pb-16 grid gap-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border hairline border-b-0 border-l-0 border-r-0">
-          {[
-  // ── POEMA 01: EDITA AQUÍ ──────────────────────────────
-  {
-    id: 'moduli-01',
-    index: '01',
-    title: 'TÍTULO DEL POEMA', // <-- CAMBIA EL TÍTULO
-    author: 'NOMBRE DEL AUTOR', // <-- CAMBIA EL AUTOR
-    year: '2026', // <-- CAMBIA EL AÑO
-    shape: 'cruz' as const,
-    technique: 'Técnica utilizada', // <-- CAMBIA LA TÉCNICA
-    manifest: 'Descripción del poema.', // <-- CAMBIA LA DESCRIPCIÓN
-    lines: [],
-    image: `${import.meta.env.BASE_URL}moduli-space/Shes_all.png`, // <-- CAMBIA LA RUTA DE LA IMAGEN
-  },
-
-  // ── POEMA 02: PRÓXIMAMENTE ────────────────────────────
-  {
-    id: 'moduli-02',
-    index: '02',
-    title: t('Aqui va a ir tu poema', 'Your poem goes here'),
-    author: '',
-    year: '',
-    shape: 'cruz' as const,
-    technique: t('Aqui irá tu nombre o pseudónimo', 'Your name or pseudonym goes here'),
-    manifest: t('PRÓXIMAMENTE', 'COMING SOON'),
-    lines: [],
-  },
-
-  // ── POEMA 03: PRÓXIMAMENTE ────────────────────────────
-  {
-    id: 'moduli-03',
-    index: '03',
-    title: t('Aqui va a ir tu poema', 'Your poem goes here'),
-    author: '',
-    year: '',
-    shape: 'cruz' as const,
-    technique: t('Aqui irá tu nombre o pseudónimo', 'Your name or pseudonym goes here'),
-    manifest: t('PRÓXIMAMENTE', 'COMING SOON'),
-    lines: [],
-  },
-].map((poem, i) => (
-  <PoemCard
-    key={poem.id}
-    poem={poem}
-    i={i}
-    placeholder={i !== 0}
-  />
-))}
+          {getModuliGallery(lang).map((poem, i) => (
+            <PoemCard key={poem.id} poem={poem} i={i} placeholder={!poem.images?.length} />
+          ))}
         </div>
       </section>}
       </main>
