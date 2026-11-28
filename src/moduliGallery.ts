@@ -51,7 +51,7 @@ export function getModuliGallery(lang: 'es' | 'en'): Poem[] {
     index: card.index,
     title: en ? card.titleEn ?? card.title : card.title,
     author: card.author,
-    year: card.year,
+    year: en ? card.yearEn ?? card.year : card.year,
     technique: en ? card.techniqueEn ?? card.technique : card.technique,
     manifest: en ? card.descriptionEn ?? card.description : card.description,
     shape: 'cruz',
