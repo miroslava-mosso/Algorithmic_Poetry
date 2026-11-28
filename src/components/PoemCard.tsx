@@ -113,7 +113,7 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
     <span className="font-display text-4xl sm:text-6xl italic text-ink/45">{comingSoon}</span>
   </div>
 ) : images.length > 0 ? (
-  <div className={`w-full flex flex-col items-center justify-center ${hasMultipleImages ? 'px-12 sm:px-20' : ''}`}>
+  <div className="w-full min-w-0 overflow-auto max-h-[75vh]">
   <img
     src={images[imageIndex]}
     alt={`${poem.title} · ${imageIndex + 1} / ${images.length}`}
