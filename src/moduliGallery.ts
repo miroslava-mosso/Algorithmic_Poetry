@@ -28,6 +28,7 @@ export const moduliGallery: ModuliGalleryCard[] = [
     images: [
       'Shes_all.png',
       'shes_all_hd.png',
+      'shes_all_es.svg',
     ],
   },
   // Añadir los siguientes poemas aquí.
@@ -47,6 +48,8 @@ export function getModuliGallery(lang: 'es' | 'en'): Poem[] {
     lines: [],
     images: card.images.map((name) => `${import.meta.env.BASE_URL}moduli-space/${name}`),
   }));
+
+  
   // Conservar al menos tres tarjetas; las vacías son invitaciones a participar.
   for (let i = entries.length; i < 3; i++) {
     entries.push({
