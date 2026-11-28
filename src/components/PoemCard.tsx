@@ -40,28 +40,33 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
         </header>
 
         <div className="flex items-center justify-center py-0 min-h-0 overflow-hidden">
-          {placeholder ? (
-            <div className="w-full aspect-[4/3] flex items-center justify-center border hairline bg-[#ebe7df]/60">
-              <span className="font-display text-2xl sm:text-3xl italic text-ink/45">{comingSoon}</span>
-            </div>
-          ) : (
-          <div
-  
-className={
-  poem.shape === 'zurvan'
-    ? 'w-full'
-    : 'scale-[0.7] origin-center -my-6'
-}
-            
-
->
-  <PoemShapeView
-  shape={artwork.shape}
-  lines={artwork.lines}
-  compact={artwork.shape === 'zurvan' || artwork.shape === 'cono'}
-/>
-</div>
-          )}
+{placeholder ? (
+  <div className="w-full aspect-[4/3] flex items-center justify-center border hairline bg-[#ebe7df]/60">
+    <span className="font-display text-2xl sm:text-3xl italic text-ink/45">{comingSoon}</span>
+  </div>
+) : poem.image ? (
+  <div className="w-full aspect-[4/3] flex items-center justify-center overflow-hidden">
+    <img
+      src={poem.image}
+      alt={poem.title}
+      className="w-full h-full object-contain"
+    />
+  </div>
+) : (
+  <div
+    className={
+      poem.shape === 'zurvan'
+        ? 'w-full'
+        : 'scale-[0.7] origin-center -my-6'
+    }
+  >
+    <PoemShapeView
+      shape={artwork.shape}
+      lines={artwork.lines}
+      compact={artwork.shape === 'zurvan' || artwork.shape === 'cono'}
+    />
+  </div>
+)}
         </div>
 
         <footer className="flex flex-col gap-2 mt-4">
