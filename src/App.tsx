@@ -555,7 +555,7 @@ function App() {
     technique: 'Técnica utilizada', // <-- CAMBIA LA TÉCNICA
     manifest: 'Descripción del poema.', // <-- CAMBIA LA DESCRIPCIÓN
     lines: [],
-    image: `${import.meta.env.BASE_URL}moduli-space/Shes_all.png.jpg`, // <-- CAMBIA LA RUTA DE LA IMAGEN
+    image: `${import.meta.env.BASE_URL}moduli-space/Shes_all.png`, // <-- CAMBIA LA RUTA DE LA IMAGEN
   },
 
   // ── POEMA 02: PRÓXIMAMENTE ────────────────────────────
