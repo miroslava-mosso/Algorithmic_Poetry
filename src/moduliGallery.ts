@@ -14,6 +14,8 @@ interface ModuliGalleryCard {
   descriptionEn?: string;
   images: string[];
   imageWidths?: (number | null)[];
+  instagram?: string;
+  instagramUrl?: string;
 }
 
 // Guarda las imágenes en public/moduli-space/ y escribe sus nombres aquí.
