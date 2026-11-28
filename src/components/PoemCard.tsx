@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { poems, type Poem } from '@/poems';
 import { useLang } from '@/i18n';
@@ -13,6 +12,16 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
   // lines can change the geometry and break the shape of the visual poems.
   const artwork = poems.find((original) => original.id === poem.id) ?? poem;
   const [open, setOpen] = useState(false);
+  const [imageIndex, setImageIndex] = useState(0);
+  const images = poem.images?.length ? poem.images : poem.image ? [poem.image] : [];
+  const hasMultipleImages = !placeholder && images.length > 1;
+  const changeImage = (step: number) => {
+    setImageIndex((current) => (current + step + images.length) % images.length);
+  };
+  const showLightbox = () => {
+    setImageIndex(0);
+    setOpen(true);
+  };
 
   return (
     <>
@@ -20,7 +29,15 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
         id={poem.id}
         className="poem-cell lift reveal min-w-0 overflow-hidden grid grid-rows-[auto_auto_auto] border hairline border-t-0 border-r-0 border-l-0 px-5 py-8 sm:px-7 sm:py-10 cursor-pointer"
         style={{ transitionDelay: `${(i % 3) * 80}ms` }}
-        onClick={() => setOpen(true)}
+        onClick={showLightbox}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            showLightbox();
+          }
+        }}
       >
         <header className="flex items-baseline justify-between gap-4 mb-6">
           <div className="flex items-baseline gap-3">
@@ -44,10 +61,10 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
   <div className="w-full aspect-[4/3] flex items-center justify-center border hairline bg-[#ebe7df]/60">
     <span className="font-display text-2xl sm:text-3xl italic text-ink/45">{comingSoon}</span>
   </div>
-) : poem.image ? (
+) : images.length > 0 ? (
   <div className="w-full aspect-[4/3] flex items-center justify-center overflow-hidden">
     <img
-      src={poem.image}
+      src={images[0]}
       alt={poem.title}
       className="w-full h-full object-contain"
     />
@@ -88,18 +105,21 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
         title={poem.title}
         subtitle={placeholder ? poem.technique : `${poem.technique} · ${poem.author} · ${poem.year}`}
         caption={poem.manifest}
+        onPrevious={hasMultipleImages ? () => changeImage(-1) : undefined}
+        onNext={hasMultipleImages ? () => changeImage(1) : undefined}
       >
 {placeholder ? (
   <div className="w-full min-h-[45vh] flex items-center justify-center bg-[#ebe7df]/60 border hairline">
     <span className="font-display text-4xl sm:text-6xl italic text-ink/45">{comingSoon}</span>
   </div>
-) : poem.image ? (
-  <div className="w-full flex items-center justify-center">
+) : images.length > 0 ? (
+  <div className={`w-full flex flex-col items-center justify-center ${hasMultipleImages ? 'px-12 sm:px-20' : ''}`}>
   <img
-    src={poem.image}
-    alt={poem.title}
-    className="max-h-[90vh] max-w-[90vw] object-contain"
+    src={images[imageIndex]}
+    alt={`${poem.title} · ${imageIndex + 1} / ${images.length}`}
+    className="max-h-[75vh] max-w-full object-contain"
   />
+  {hasMultipleImages && <span className="font-mono-lt text-xs text-ink/50 mt-3">{imageIndex + 1} / {images.length}</span>}
 </div>
 ) : (
   <div className="flex w-full min-w-0 flex-col items-center gap-8">
