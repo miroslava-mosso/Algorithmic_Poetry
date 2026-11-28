@@ -74,18 +74,50 @@ function App() {
       {/* ── Nav ─────────────────────────────────────────── */}
       <header className="sticky top-0 z-40 backdrop-blur-md bg-[#f7f5f1]/90 border-b hairline">
         <div className="mx-auto max-w-[1180px] px-4 sm:px-8 h-14 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              setActiveTab('poesia');
-              setMobileMenuOpen(false);
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="font-display text-base sm:text-lg tracking-wide flex items-center gap-2 min-w-0"
-          >
-            <span className="inline-block w-2 h-2 bg-[#f4b6c2] rotate-45 shrink-0" />
-            <span className="truncate">{t('Poesía potencial', 'Potential poetry')}</span>
-          </button>
+          <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+
+  <button
+    type="button"
+    onClick={() => {
+      setActiveTab('poesia');
+      setMobileMenuOpen(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }}
+    className="font-display text-base sm:text-lg tracking-wide flex items-center gap-2 min-w-0"
+  >
+    <span className="inline-block w-2 h-2 bg-[#f4b6c2] rotate-45 shrink-0" />
+    <span className="truncate">
+      {t('Poesía potencial', 'Potential poetry')}
+    </span>
+  </button>
+
+  {/* Redes sociales */}
+  <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+
+    {/* GitHub */}
+    <a
+      href="https://github.com/TU-USUARIO"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="GitHub"
+      className="text-ink hover:text-[#B69AE8] transition-colors duration-200"
+    >
+      <Github size={18} strokeWidth={1.5} />
+    </a>
+
+    {/* Instagram */}
+    <a
+      href="https://www.instagram.com/TU-USUARIO/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Instagram"
+      className="text-ink hover:text-[#f4b6c2] transition-colors duration-200"
+    >
+      <Instagram size={18} strokeWidth={1.5} />
+    </a>
+
+  </div>
+</div>
 
           <div className="flex items-center gap-2 sm:gap-4 shrink-0">
             <LanguageToggle />
