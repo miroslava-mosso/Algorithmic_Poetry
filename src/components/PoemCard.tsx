@@ -116,10 +116,19 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
 ) : images.length > 0 ? (
   <div className="w-full min-w-0 overflow-auto max-h-[75vh]">
   <img
-    src={images[imageIndex]}
-    alt={`${poem.title} · ${imageIndex + 1} / ${images.length}`}
-    className="block w-[600px] max-w-none h-auto mx-auto"
-  />
+  src={images[imageIndex]}
+  alt={`${poem.title} · ${imageIndex + 1}`}
+  style={
+    imageWidth != null
+      ? { width: `${imageWidth}px` }
+      : undefined
+  }
+  className={
+    imageWidth != null
+      ? 'block max-w-none h-auto mx-auto'
+      : 'max-h-[75vh] max-w-full object-contain mx-auto'
+  }
+/>
 
   {hasMultipleImages && (
     <span className="block text-center font-mono-lt text-xs text-ink/50 mt-3">
