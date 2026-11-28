@@ -23,6 +23,27 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
     setImageIndex(0);
     setOpen(true);
   };
+  const poemCaption = (
+  <>
+    {poem.manifest}
+
+    {poem.instagram && poem.instagramUrl && (
+      <>
+        {' '}
+        <a
+          href={poem.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(event) => event.stopPropagation()}
+          onKeyDown={(event) => event.stopPropagation()}
+          className="underline decoration-[#f4b6c2] underline-offset-4 hover:text-[#B69AE8] transition-colors duration-200"
+        >
+          {poem.instagram}
+        </a>
+      </>
+    )}
+  </>
+);
 
   return (
     <>
