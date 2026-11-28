@@ -89,64 +89,73 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
         subtitle={placeholder ? poem.technique : `${poem.technique} · ${poem.author} · ${poem.year}`}
         caption={poem.manifest}
       >
-        {placeholder ? (
-          <div className="w-full min-h-[45vh] flex items-center justify-center bg-[#ebe7df]/60 border hairline">
-            <span className="font-display text-4xl sm:text-6xl italic text-ink/45">{comingSoon}</span>
-          </div>
-        ) : (
-          <div className="flex w-full min-w-0 flex-col items-center gap-8">
-            <div className="flex w-full min-w-0 items-center justify-center">
-              <PoemShapeView shape={artwork.shape} lines={artwork.lines} lightbox />
-            </div>
-            {language === 'en' && poem.translation && poem.translation.length > 0 && (
-              <div className="w-full max-w-[65ch] text-center">
-                <p className="mb-4 font-mono-lt text-[13px] uppercase tracking-wide text-ink/45">English translation</p>
-                <div className="flex flex-col items-center space-y-2 font-body text-lg sm:text-xl leading-[1.55]">
-         {poem.translation.map((line, index) => (
-  <p
-    key={index}
-    className={
-      line.underline === 'pink'
-        ? 'pink-underline-soft w-fit'
-        : line.underline === 'green'
-          ? 'green-underline-thin w-fit'
-          : line.pinkUnderline
-            ? 'pink-underline-thin w-fit'
-            : undefined
-    }
-    style={{
-      color: line.color ?? '#0d0d0d',
-      opacity: line.opacity ?? 1,
-      fontSize:
-        line.textStyle === 'lilac-outline'
-          ? '9px'
-          : line.textStyle === 'pink-outline'
-            ? '8px'
-            : undefined,
-      letterSpacing:
-        line.textStyle === 'lilac-outline'
-          ? '0.3px'
-          : line.textStyle === 'pink-outline'
-            ? '0.6px'
-            : undefined,
-      WebkitTextStroke:
-        line.textStyle === 'lilac-outline'
-          ? '0.5px #B69AE8'
-          : line.textStyle === 'pink-outline'
-            ? '2.5px #f4b6c2'
-            : undefined,
-      paintOrder: 'stroke',
-      strokeLinejoin: 'round',
-    }}
-  >
-    {line.text}
-  </p>
-))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+{placeholder ? (
+  <div className="w-full min-h-[45vh] flex items-center justify-center bg-[#ebe7df]/60 border hairline">
+    <span className="font-display text-4xl sm:text-6xl italic text-ink/45">{comingSoon}</span>
+  </div>
+) : poem.image ? (
+  <div className="w-full flex items-center justify-center">
+    <img
+      src={poem.image}
+      alt={poem.title}
+      className="max-h-[80vh] max-w-full object-contain"
+    />
+  </div>
+) : (
+  <div className="flex w-full min-w-0 flex-col items-center gap-8">
+    <div className="flex w-full min-w-0 items-center justify-center">
+      <PoemShapeView shape={artwork.shape} lines={artwork.lines} lightbox />
+    </div>
+
+    {language === 'en' && poem.translation && poem.translation.length > 0 && (
+      <div className="w-full max-w-[65ch] text-center">
+        <p className="mb-4 font-mono-lt text-[13px] uppercase tracking-wide text-ink/45">English translation</p>
+        <div className="flex flex-col items-center space-y-2 font-body text-lg sm:text-xl leading-[1.55]">
+          {poem.translation.map((line, index) => (
+            <p
+              key={index}
+              className={
+                line.underline === 'pink'
+                  ? 'pink-underline-soft w-fit'
+                  : line.underline === 'green'
+                    ? 'green-underline-thin w-fit'
+                    : line.pinkUnderline
+                      ? 'pink-underline-thin w-fit'
+                      : undefined
+              }
+              style={{
+                color: line.color ?? '#0d0d0d',
+                opacity: line.opacity ?? 1,
+                fontSize:
+                  line.textStyle === 'lilac-outline'
+                    ? '9px'
+                    : line.textStyle === 'pink-outline'
+                      ? '8px'
+                      : undefined,
+                letterSpacing:
+                  line.textStyle === 'lilac-outline'
+                    ? '0.3px'
+                    : line.textStyle === 'pink-outline'
+                      ? '0.6px'
+                      : undefined,
+                WebkitTextStroke:
+                  line.textStyle === 'lilac-outline'
+                    ? '0.5px #B69AE8'
+                    : line.textStyle === 'pink-outline'
+                      ? '2.5px #f4b6c2'
+                      : undefined,
+                paintOrder: 'stroke',
+                strokeLinejoin: 'round',
+              }}
+            >
+              {line.text}
+            </p>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+)}
       </Lightbox>
     </>
   );
