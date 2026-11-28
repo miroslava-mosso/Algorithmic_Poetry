@@ -12,6 +12,7 @@ interface ModuliGalleryCard {
   description: string;
   descriptionEn?: string;
   images: string[];
+  imageWidths: [600, null, 800],
 }
 
 // Guarda las imágenes en public/moduli-space/ y escribe sus nombres aquí.
