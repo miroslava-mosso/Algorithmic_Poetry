@@ -543,9 +543,54 @@ function App() {
           </div>
         </div>
         <div className="mx-auto max-w-[1180px] px-5 sm:px-8 pb-16 grid gap-0 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border hairline border-b-0 border-l-0 border-r-0">
-          {Array.from({ length: 3 }, (_, i) => (
-            <PoemCard key={`moduli-${i}`} poem={{ id: `moduli-${i}`, index: `0${i + 1}`, title: t('Aqui va a ir tu poema', 'Your poem goes here'), author: '', year: '', shape: 'cruz', technique: t('Aqui irá tu nombre o pseudónimo', 'Your name or pseudonym goes here'), manifest: t('PRÓXIMAMENTE', 'COMING SOON'), lines: [] }} i={i} placeholder />
-          ))}
+          {[
+  // ── POEMA 01: EDITA AQUÍ ──────────────────────────────
+  {
+    id: 'moduli-01',
+    index: '01',
+    title: 'TÍTULO DEL POEMA', // <-- CAMBIA EL TÍTULO
+    author: 'NOMBRE DEL AUTOR', // <-- CAMBIA EL AUTOR
+    year: '2026', // <-- CAMBIA EL AÑO
+    shape: 'cruz' as const,
+    technique: 'Técnica utilizada', // <-- CAMBIA LA TÉCNICA
+    manifest: 'Descripción del poema.', // <-- CAMBIA LA DESCRIPCIÓN
+    lines: [],
+    image: '/moduli-space/poema-01.jpg', // <-- CAMBIA LA RUTA DE LA IMAGEN
+  },
+
+  // ── POEMA 02: PRÓXIMAMENTE ────────────────────────────
+  {
+    id: 'moduli-02',
+    index: '02',
+    title: t('Aqui va a ir tu poema', 'Your poem goes here'),
+    author: '',
+    year: '',
+    shape: 'cruz' as const,
+    technique: t('Aqui irá tu nombre o pseudónimo', 'Your name or pseudonym goes here'),
+    manifest: t('PRÓXIMAMENTE', 'COMING SOON'),
+    lines: [],
+  },
+
+  // ── POEMA 03: PRÓXIMAMENTE ────────────────────────────
+  {
+    id: 'moduli-03',
+    index: '03',
+    title: t('Aqui va a ir tu poema', 'Your poem goes here'),
+    author: '',
+    year: '',
+    shape: 'cruz' as const,
+    technique: t('Aqui irá tu nombre o pseudónimo', 'Your name or pseudonym goes here'),
+    manifest: t('PRÓXIMAMENTE', 'COMING SOON'),
+    lines: [],
+  },
+].map((poem, i) => (
+  <PoemCard
+    key={poem.id}
+    poem={poem}
+    i={i}
+    placeholder={i !== 0}
+  />
+))}
         </div>
       </section>}
       </main>
