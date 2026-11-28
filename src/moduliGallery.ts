@@ -21,10 +21,10 @@ export const moduliGallery: ModuliGalleryCard[] = [
     id: 'moduli-01',
     index: '01',
     title: 'She’s all',
-    author: 'Eleonora Svanberg @eleonorasvanberg',
+    author: 'Eleonora Svanberg',
     year: 'November 18th 2026',
     technique: 'Hodge Diamond',
-    description: 'The five-parameter Hulek-Verrill Calabi—Yau threefold.',
+    description: 'The five-parameter Hulek-Verrill Calabi—Yau threefold. @eleonorasvanberg',
     images: [
       'Shes_all.png',
       'shes_all_hd.png',
