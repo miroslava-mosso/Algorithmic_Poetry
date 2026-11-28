@@ -11,6 +11,7 @@ export interface Poem {
   manifest: string;
   lines: string[];
   image?: string;
+  images?: string[];
   translation?: {
   text: string;
   color?: string;
