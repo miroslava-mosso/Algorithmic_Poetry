@@ -126,7 +126,7 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
         language={language}
         title={poem.title}
         subtitle={placeholder ? poem.technique : `${poem.technique} · ${poem.author} · ${poem.year}`}
-        caption={poem.manifest}
+        caption={poemCaption}
         onPrevious={hasMultipleImages ? () => changeImage(-1) : undefined}
         onNext={hasMultipleImages ? () => changeImage(1) : undefined}
       >
