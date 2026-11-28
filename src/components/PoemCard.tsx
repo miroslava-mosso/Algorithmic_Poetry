@@ -95,12 +95,12 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
   </div>
 ) : poem.image ? (
   <div className="w-full flex items-center justify-center">
-    <img
-      src={poem.image}
-      alt={poem.title}
-      className="max-h-[80vh] max-w-full object-contain"
-    />
-  </div>
+  <img
+    src={poem.image}
+    alt={poem.title}
+    className="max-h-[90vh] max-w-[90vw] object-contain"
+  />
+</div>
 ) : (
   <div className="flex w-full min-w-0 flex-col items-center gap-8">
     <div className="flex w-full min-w-0 items-center justify-center">
