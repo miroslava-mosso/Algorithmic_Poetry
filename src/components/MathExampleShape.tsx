@@ -556,7 +556,7 @@ case 'hopf-link': return (
       stroke="#B69AE8"
       strokeWidth="0.5"
       strokeLinejoin="round"
-      textLength={2 * Math.PI * 90 - 5}
+      textLength={550}
       lengthAdjust="spacing"
     >
       <textPath
