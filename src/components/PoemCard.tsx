@@ -117,9 +117,14 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
   <img
     src={images[imageIndex]}
     alt={`${poem.title} · ${imageIndex + 1} / ${images.length}`}
-    className="max-h-[75vh] max-w-full object-contain"
+    className="block w-[1600px] max-w-none h-auto mx-auto"
   />
-  {hasMultipleImages && <span className="font-mono-lt text-xs text-ink/50 mt-3">{imageIndex + 1} / {images.length}</span>}
+
+  {hasMultipleImages && (
+    <span className="block text-center font-mono-lt text-xs text-ink/50 mt-3">
+      {imageIndex + 1} / {images.length}
+    </span>
+  )}
 </div>
 ) : (
   <div className="flex w-full min-w-0 flex-col items-center gap-8">
