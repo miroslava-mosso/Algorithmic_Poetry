@@ -11,7 +11,14 @@ const PINK = '#f4b6c2';
 const INK  = '#0d0d0d';
 const DIM  = 'rgba(13,13,13,0.45)';
 
-export function MathExampleGraphic({ shape, isLightbox = false }: Props) {  switch (shape) {
+export function MathExampleGraphic({
+  shape,
+  isLightbox = false,
+}: Props) {
+
+  const uid = useId().replace(/:/g, '');
+
+  switch (shape) {
     
     /* ── GEOMETRÍA ─────────────────────────────────── */
  
