@@ -117,7 +117,7 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
   <div
   className={
     imageWidth != null
-      ? 'w-full min-w-0 overflow-auto max-h-[75vh]'
+      ? 'w-full min-w-0 overflow-x-auto'
       : `w-full flex flex-col items-center justify-center ${
           hasMultipleImages ? 'px-12 sm:px-20' : ''
         }`
