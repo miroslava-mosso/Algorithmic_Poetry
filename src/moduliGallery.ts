@@ -63,6 +63,8 @@ export function getModuliGallery(lang: 'es' | 'en'): Poem[] {
 lines: [],
 images: card.images.map((name) => `${import.meta.env.BASE_URL}moduli-space/${name}`),
 imageWidths: card.imageWidths,
+instagram: card.instagram,
+instagramUrl: card.instagramUrl,
   }));
 
   
