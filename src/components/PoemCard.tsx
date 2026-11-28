@@ -117,7 +117,7 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
   <img
     src={images[imageIndex]}
     alt={`${poem.title} · ${imageIndex + 1} / ${images.length}`}
-    className="block w-[1600px] max-w-none h-auto mx-auto"
+    className="block w-[1000px] max-w-none h-auto mx-auto"
   />
 
   {hasMultipleImages && (
