@@ -1,4 +1,5 @@
 import type { MathShapeId } from '@/mathAreas';
+import { useId } from 'react';
 
 interface Props {
   shape: MathShapeId;
