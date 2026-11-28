@@ -9,8 +9,6 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
   const { lang } = useLang();
   const language = languageProp ?? lang;
   const comingSoon = language === 'en' ? 'COMING SOON' : 'PRÓXIMAMENTE';
-  // Keep the artwork's original line layout in both languages. Translated
-  // lines can change the geometry and break the shape of the visual poems.
   const artwork = poems.find((original) => original.id === poem.id) ?? poem;
   const [open, setOpen] = useState(false);
 
