@@ -96,7 +96,7 @@ function App() {
 
     {/* GitHub */}
     <a
-      href="https://github.com/TU-USUARIO"
+      href="https://github.com/miroslava-mosso"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="GitHub"
@@ -107,7 +107,7 @@ function App() {
 
     {/* Instagram */}
     <a
-      href="https://www.instagram.com/TU-USUARIO/"
+      href="https://www.instagram.com/poesia.algoritmica/"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Instagram"
