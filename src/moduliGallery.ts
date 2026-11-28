@@ -47,8 +47,9 @@ export function getModuliGallery(lang: 'es' | 'en'): Poem[] {
     technique: en ? card.techniqueEn ?? card.technique : card.technique,
     manifest: en ? card.descriptionEn ?? card.description : card.description,
     shape: 'cruz',
-    lines: [],
-    images: card.images.map((name) => `${import.meta.env.BASE_URL}moduli-space/${name}`),
+lines: [],
+images: card.images.map((name) => `${import.meta.env.BASE_URL}moduli-space/${name}`),
+imageWidths: card.imageWidths,
   }));
 
   
