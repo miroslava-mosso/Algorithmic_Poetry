@@ -127,10 +127,16 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
   src={images[imageIndex]}
   alt={`${poem.title} · ${imageIndex + 1}`}
   style={
-    imageWidth != null
-      ? { width: `${imageWidth}px` }
-      : undefined
-  }
+  imageWidth != null
+    ? {
+        width: `${imageWidth}px`,
+        minWidth: `${imageWidth}px`,
+        maxWidth: 'none',
+        height: 'auto',
+        flexShrink: 0,
+      }
+    : undefined
+}
   className={
     imageWidth != null
       ? 'block max-w-none h-auto mx-auto'
