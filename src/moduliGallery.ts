@@ -23,8 +23,8 @@ export const moduliGallery: ModuliGalleryCard[] = [
     title: 'She’s all',
     author: 'Eleonora Svanberg',
     year: 'November 18th 2026',
-    technique: 'Técnica utilizada',
-    description: 'Descripción del poema.',
+    technique: 'The five-parameter Hulek-Verrill Calabi—Yau threefold',
+    description: 'ig: @eleonorasvanberg',
     images: [
       'Shes_all.png',
       'shes_all_hd.png',
