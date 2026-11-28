@@ -1,0 +1,63 @@
+import type { Poem } from '@/poems';
+
+interface ModuliGalleryCard {
+  id: string;
+  index: string;
+  title: string;
+  titleEn?: string;
+  author: string;
+  year: string;
+  technique: string;
+  techniqueEn?: string;
+  description: string;
+  descriptionEn?: string;
+  images: string[];
+}
+
+// Guarda las imágenes en public/moduli-space/ y escribe sus nombres aquí.
+// La primera imagen es la portada; todas aparecen en el lightbox.
+export const moduliGallery: ModuliGalleryCard[] = [
+  {
+    id: 'moduli-01',
+    index: '01',
+    title: 'TÍTULO DEL POEMA',
+    author: 'NOMBRE DEL AUTOR',
+    year: '2026',
+    technique: 'Técnica utilizada',
+    description: 'Descripción del poema.',
+    images: [
+      'Shes_all.png',
+      // 'segunda-imagen.png',
+    ],
+  },
+  // Añade los siguientes poemas aquí.
+];
+
+export function getModuliGallery(lang: 'es' | 'en'): Poem[] {
+  const en = lang === 'en';
+  const entries: Poem[] = moduliGallery.map((card) => ({
+    id: card.id,
+    index: card.index,
+    title: en ? card.titleEn ?? card.title : card.title,
+    author: card.author,
+    year: card.year,
+    technique: en ? card.techniqueEn ?? card.technique : card.technique,
+    manifest: en ? card.descriptionEn ?? card.description : card.description,
+    shape: 'cruz',
+    lines: [],
+    images: card.images.map((name) => `${import.meta.env.BASE_URL}moduli-space/${name}`),
+  }));
+  // Conserva al menos tres tarjetas; las vacías son invitaciones a participar.
+  for (let i = entries.length; i < 3; i++) {
+    entries.push({
+      id: `moduli-placeholder-${i + 1}`,
+      index: String(i + 1).padStart(2, '0'),
+      title: en ? 'Your poem goes here' : 'Aquí va a ir tu poema',
+      author: '', year: '', shape: 'cruz', lines: [],
+      technique: en ? 'Your name or pseudonym goes here' : 'Aquí irá tu nombre o pseudónimo',
+      manifest: en ? 'COMING SOON' : 'PRÓXIMAMENTE',
+      images: [],
+    });
+  }
+  return entries;
+}
