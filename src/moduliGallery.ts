@@ -24,7 +24,8 @@ export const moduliGallery: ModuliGalleryCard[] = [
     author: 'Eleonora Svanberg',
     year: 'November 18th 2026',
     technique: 'Hodge Diamond',
-    description: 'The five-parameter Hulek-Verrill Calabi—Yau threefold. @eleonorasvanberg',
+    description: 'Descripción en español.'
+    descriptionEN: 'The five-parameter Hulek-Verrill Calabi—Yau threefold. @eleonorasvanberg',
     images: [
       'Shes_all.png',
       'shes_all_hd.png',
