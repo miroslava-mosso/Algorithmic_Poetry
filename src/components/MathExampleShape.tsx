@@ -510,21 +510,19 @@ case 'hopf-link': return (
     <defs>
       {/* Trayectoria circular del aro lila */}
       <path
-          id="hopf-lilac-text-path"
-          d="M 112,17
-             A 90,90 0 1 1 112,197
-             A 90,90 0 1 1 112,17"
-        />
+        id={`${uid}-hopf-lilac`}
+        d="M 112,17
+           A 90,90 0 1 1 112,197
+           A 90,90 0 1 1 112,17"
+      />
 
       {/* Trayectoria circular del aro rosa */}
-      
-  <path
-      id="hopf-gray-text-path"
-      d="M 188,50
-         A 57,57 0 1 1 188,164
-         A 57,57 0 1 1 188,50"
-    />
-
+      <path
+        id={`${uid}-hopf-pink`}
+        d="M 188,50
+           A 57,57 0 1 1 188,164
+           A 57,57 0 1 1 188,50"
+      />
     </defs>
 
     {/* Aro lila */}
@@ -549,50 +547,48 @@ case 'hopf-link': return (
       strokeOpacity="0.35"
     />
 
-   
-{/* Verso del aro lila */}
-<text
-  fontSize="9"
-  fill="#0d0d0d"
-  letterSpacing="0.3"
-  paintOrder="stroke"
-  stroke="#B69AE8"
-  strokeWidth="0.5"
-  strokeLinejoin="round"
->
-  <textPath
-    href="#hopf-lilac-text-path"
-    startOffset="0%"
-    textLength="550"
-    lengthAdjust="spacing"
-  >
-    Mientras la casa olía a pastel horneado
-  </textPath>
-</text>
+    {/* Verso del aro lila */}
+    <text
+      fontSize="9"
+      fill="#0d0d0d"
+      letterSpacing="0.3"
+      paintOrder="stroke"
+      stroke="#B69AE8"
+      strokeWidth="0.5"
+      strokeLinejoin="round"
+      textLength={2 * Math.PI * 90 - 5}
+      lengthAdjust="spacing"
+    >
+      <textPath
+        href={`#${uid}-hopf-lilac`}
+        startOffset="0%"
+      >
+        Mientras la casa olía a pastel horneado
+      </textPath>
+    </text>
 
-{/* Verso del aro rosa */}
-<text
-  fontSize="8"
-  fill="#0d0d0d"
-  letterSpacing="0.6"
-  paintOrder="stroke"
-  stroke={PINK}
-  strokeWidth="2.5"
-  strokeLinejoin="round"
->
-  <textPath
-    href="#hopf-gray-text-path"
-    startOffset="0%"
-    textLength="345"
-    lengthAdjust="spacing"
-  >
-    Algo se rompió cuando los hermanos fueron separados
-  </textPath>
-</text>
-
+    {/* Verso del aro rosa */}
+    <text
+      fontSize="8"
+      fill="#0d0d0d"
+      letterSpacing="0.6"
+      paintOrder="stroke"
+      stroke={PINK}
+      strokeWidth="2.5"
+      strokeLinejoin="round"
+      textLength={2 * Math.PI * 57 - 5}
+      lengthAdjust="spacing"
+    >
+      <textPath
+        href={`#${uid}-hopf-pink`}
+        startOffset="0%"
+      >
+        Algo se rompió cuando los hermanos fueron separados
+      </textPath>
+    </text>
   </svg>
 );
-
+      
 /* Nudo figure-eight */       
 
 
