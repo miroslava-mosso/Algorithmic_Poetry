@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Github, Instagram } from 'lucide-react';
 import { getPoems } from '@/poems';
 import { getMathAreas } from '@/mathAreas';
 import { useReveal } from '@/useReveal';
