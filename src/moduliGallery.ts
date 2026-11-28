@@ -30,7 +30,7 @@ export const moduliGallery: ModuliGalleryCard[] = [
       // 'segunda-imagen.png',
     ],
   },
-  // Añade los siguientes poemas aquí.
+  // Añadir los siguientes poemas aquí.
 ];
 
 export function getModuliGallery(lang: 'es' | 'en'): Poem[] {
@@ -47,7 +47,7 @@ export function getModuliGallery(lang: 'es' | 'en'): Poem[] {
     lines: [],
     images: card.images.map((name) => `${import.meta.env.BASE_URL}moduli-space/${name}`),
   }));
-  // Conserva al menos tres tarjetas; las vacías son invitaciones a participar.
+  // Conservar al menos tres tarjetas; las vacías son invitaciones a participar.
   for (let i = entries.length; i < 3; i++) {
     entries.push({
       id: `moduli-placeholder-${i + 1}`,
