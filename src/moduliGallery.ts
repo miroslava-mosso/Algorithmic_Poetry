@@ -31,7 +31,7 @@ export const moduliGallery: ModuliGalleryCard[] = [
       'shes_all_hd.png',
       'shes_all_es.svg',
     ],
-    imageWidths: [600, null, 800],
+    imageWidths: [500, null, 800],
   },
   // Añadir los siguientes poemas aquí.
 ];
