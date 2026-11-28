@@ -30,7 +30,10 @@ export const moduliGallery: ModuliGalleryCard[] = [
     
     technique: 'Diamante de Hodge',
     techniqueEn: 'Hodge Diamond',
-    description: 'The five-parameter Hulek-Verrill Calabi—Yau threefold. @eleonorasvanberg',
+    
+    description: 'La variedad de Calabi–Yau de dimensión tres de Hulek–Verrill con cinco                             parámetros. @eleonorasvanberg',
+    descriptionEn: 'The five-parameter Hulek-Verrill Calabi—Yau threefold. @eleonorasvanberg',
+
     images: [
       'Shes_all.png',
       'shes_all_hd.png',
