@@ -19,6 +19,7 @@ export interface Poem {
   pinkUnderline?: boolean;
   underline?: 'pink' | 'green';
   textStyle?: 'lilac-outline' | 'pink-outline';
+  imageWidths?: (number | null)[];
 }[];
 }
 
