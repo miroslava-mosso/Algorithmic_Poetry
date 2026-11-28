@@ -115,8 +115,8 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
           </div>
 
           <p className="font-body text-[18px] leading-[1.55] text-ink/70 italic">
-            {poem.manifest}
-          </p>
+  {poemCaption}
+</p>
         </footer>
       </article>
 
