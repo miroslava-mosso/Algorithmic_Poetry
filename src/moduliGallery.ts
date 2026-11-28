@@ -27,7 +27,7 @@ export const moduliGallery: ModuliGalleryCard[] = [
     description: 'Descripción del poema.',
     images: [
       'Shes_all.png',
-      // 'segunda-imagen.png',
+      'shes_all_hd.png',
     ],
   },
   // Añadir los siguientes poemas aquí.
