@@ -602,29 +602,28 @@ case 'figure-eight-knot': return (
     fontFamily="'JetBrains Mono', monospace"
   >
     <defs>
-      
-<path
-  id="figure-eight-square-path"
-  d="
-  M 158,58
-  H 308
-  V 260
-  H 87
-  V 109
-  H 237
-  V 160
-  H 10
-  V 210
-  H 158
-  V 58
-"
-  fill="none"
+      <path
+        id={`${uid}-figure-eight`}
+        d="
+          M 158,58
+          H 308
+          V 260
+          H 87
+          V 109
+          H 237
+          V 160
+          H 10
+          V 210
+          H 158
+          V 58
+        "
+        fill="none"
       />
     </defs>
 
     {/* Trayectoria continua turquesa */}
     <use
-      href="#figure-eight-square-path"
+      href={`#${uid}-figure-eight`}
       fill="none"
       stroke="#35BFC2"
       strokeWidth="2.5"
@@ -641,19 +640,18 @@ case 'figure-eight-knot': return (
       stroke="#F7F5F1"
       strokeWidth="0"
       strokeLinejoin="round"
+      textLength={1497}
+      lengthAdjust="spacing"
     >
       <textPath
-        href="#figure-eight-square-path"
+        href={`#${uid}-figure-eight`}
         startOffset="0%"
-        textLength="1500"
-        lengthAdjust="spacing"
       >
         ¿Qué ves cuando cierras los ojos? La nada, el vacío, la oscuridad, el miedo a perderme y no poder regresar. A veces siento que he tenido mil vidas. Muchas las he olvidado ya.
       </textPath>
     </text>
   </svg>
 );
-
 
 /* Nudo trébol */
 
