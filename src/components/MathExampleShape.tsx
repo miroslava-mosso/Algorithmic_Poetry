@@ -588,9 +588,9 @@ case 'hopf-link': return (
     </text>
   </svg>
 );
+
       
 /* Nudo figure-eight */       
-
 
 case 'figure-eight-knot': return (
   <svg
@@ -640,7 +640,7 @@ case 'figure-eight-knot': return (
       stroke="#F7F5F1"
       strokeWidth="0"
       strokeLinejoin="round"
-      textLength={1497}
+      textLength={1500}
       lengthAdjust="spacing"
     >
       <textPath
