@@ -13,6 +13,7 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
   const artwork = poems.find((original) => original.id === poem.id) ?? poem;
   const [open, setOpen] = useState(false);
   const [imageIndex, setImageIndex] = useState(0);
+  const imageWidth = poem.imageWidths?.[imageIndex];
   const images = poem.images?.length ? poem.images : poem.image ? [poem.image] : [];
   const hasMultipleImages = !placeholder && images.length > 1;
   const changeImage = (step: number) => {
