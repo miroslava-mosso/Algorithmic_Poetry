@@ -49,7 +49,7 @@ export function PoemCard({ poem, i, placeholder = false, language: languageProp 
     <img
       src={poem.image}
       alt={poem.title}
-      className="max-h-[80vh] max-w-full object-contain"
+      className="w-full h-full object-contain"
     />
   </div>
 ) : (
