@@ -10,6 +10,7 @@ export interface Poem {
   technique: string;
   manifest: string;
   lines: string[];
+  image?: string;
   translation?: {
   text: string;
   color?: string;
