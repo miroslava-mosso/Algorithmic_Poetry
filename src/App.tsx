@@ -514,6 +514,7 @@ function App() {
   <li>{t('Título de tu poema.', 'Title of your poem.')}</li>
   <li>{t('Nombre o pseudónimo de su autor(a).', "Author's name or pseudonym.")}</li>
   <li>{t('Fecha de creación.', 'Date of creation.')}</li>
+  <li>{t('Cuenta de Instagram (si quieres).', 'Instagram account (only if you wish).')}</li>
 </ul>
               </div>
 
