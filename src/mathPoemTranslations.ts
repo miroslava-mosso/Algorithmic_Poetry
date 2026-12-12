@@ -90,7 +90,7 @@ export const mathPoemTranslations: Partial<Record<MathShapeId, TranslatedPoemSec
   'trefoil-knot': [
     {
       lines: [
-        { text: 'What do you see when you close your eyes? I wake and cannot distinguish reality from dreams. A minute feels elongated in time. Distant memories of a past life. Dawn comes every day as long as I keep existing. What do you see when you close your eyes?', color: ink },
+        { text: 'What do you see when you close your eyes? I wake up and cannot distinguish reality from dreams. A minute feels elongated in time. Distant memories of a past life. Dawn comes every day as long as I keep existing. What do you see when you close your eyes?', color: ink },
       ],
     },
   ],
